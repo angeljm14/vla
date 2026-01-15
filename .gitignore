@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# MuJoCo / dataset
+scripts/img_dataset/
+*.jpg
+*.png
+
+# Env
+.env
+.vscode/
+

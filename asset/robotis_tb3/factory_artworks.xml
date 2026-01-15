@@ -1,0 +1,82 @@
+<mujoco model="factory_artworks">
+    <option timestep="0.001" gravity="0 0 -9.81"
+            integrator="RK4" solver="PGS" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" />
+        <rgba fog="0.10 0.12 0.14 1" />
+        <global azimuth="120" elevation="-20" />
+    </visual>
+
+    <asset>
+        <!-- Sky -->
+        <texture type="skybox" builtin="gradient"
+                 rgb1="0.05 0.08 0.12" rgb2="0.25 0.27 0.30"
+                 width="512" height="3072" />
+
+        <!-- Floor -->
+        <material name="floor_mat" rgba="0.6 0.6 0.6 1" reflectance="0" />
+
+        <!-- Logo -->
+        <texture name="kmu_logo_tex" type="2d" file="Signature_KMU.png" />
+        <material name="logo_mat" texture="kmu_logo_tex" texuniform="true" />
+
+        <!-- ====== 명화 asset ====== -->
+
+        <!-- 얇은 판 mesh -->
+        <mesh name="artwork_mesh" file="cards/card.obj" scale="3 3 3"/>
+
+        <!-- 명화 텍스처 -->
+        <texture name="monalisa_tex" type="2d" file="artworks/monalisa.png"/>
+        <material name="monalisa_mat" texture="monalisa_tex"/>
+
+        <texture name="thekiss_tex" type="2d" file="artworks/TheKiss.png"/>
+        <material name="thekiss_mat" texture="thekiss_tex"/>
+
+        <texture name="thescream_tex" type="2d" file="artworks/TheScream.png"/>
+        <material name="thescream_mat" texture="thescream_tex"/>
+
+        <texture name="thestarrrynight_tex" type="2d" file="artworks/TheStarryNight.png"/>
+        <material name="thestarrrynight_mat" texture="thestarrrynight_tex"/>
+    </asset>
+
+    <default>
+        <default class="artwork">
+            <geom type="mesh"
+                  mesh="artwork_mesh"
+                  mass="1e-3"
+                  contype="1"
+                  conaffinity="1"/>
+        </default>
+    </default>
+
+    <worldbody>
+        <light pos="0 0 8" dir="0 0 -1" directional="true" />
+
+        <!-- Floor -->
+        <geom type="plane" size="8 6 0.05" pos="0 0 0" material="floor_mat"/>
+
+        <!-- ====== 명화 4점 ====== -->
+
+        <body name="artwork_monalisa" pos="-1.5 -3 0.3" euler="-1.57 0 -1.57">
+            <geom class="artwork" material="monalisa_mat"/>
+            <geom type="box" size="0.047 0.032 0.0005" mass="0"/>
+        </body>
+
+        <body name="artwork_thekiss" pos="-0.7 -3 0.3" euler="-1.57 0 -1.57">
+            <geom class="artwork" material="thekiss_mat"/>
+            <geom type="box" size="0.047 0.032 0.0005" mass="0"/>
+        </body>
+
+        <body name="artwork_thescream" pos="0.7 -3 0.3" euler="-1.57 0 -1.57">
+            <geom class="artwork" material="thescream_mat"/>
+            <geom type="box" size="0.047 0.032 0.0005" mass="0"/>
+        </body>
+
+        <body name="artwork_thestarrrynight" pos="1.5 -3 0.3" euler="-1.57 0 -1.57">
+            <geom class="artwork" material="thestarrrynight_mat"/>
+            <geom type="box" size="0.047 0.032 0.0005" mass="0"/>
+        </body>
+
+    </worldbody>
+</mujoco>
